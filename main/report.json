@@ -1,7 +1,7 @@
 {
   "version": "0.21.0",
-  "uuid": "41353ed5-d5c9-4da5-9420-fd247180da31",
-  "timestamp": "2026-12-14T09:30:42+00:00",
+  "uuid": "02d40461-123e-4502-917c-af5843a3ca30",
+  "timestamp": "2026-12-14T09:36:31+00:00",
   "root": "/github/workspace",
   "repository": {
     "owner": "robvanderleek",
@@ -27,10 +27,10 @@
       },
       "src/": {
         "entries": [
-          "utils.ts",
-          "index.ts",
           "commands.ts",
+          "index.ts",
           "whatsapp.ts",
+          "utils.ts",
           "entities/"
         ],
         "profile": [266, 197, 0, 0]
@@ -43,31 +43,6 @@
       }
     },
     "files": {
-      "src/utils.ts": {
-        "checksum": "b1981533e3dc75b66f9f7fe8837db9c5",
-        "language": "TypeScript",
-        "loc": 17,
-        "profile": [17, 0, 0, 0],
-        "measurements": [
-          {"unit_name": "question", "start": {"line": 9, "column": 16}, "end": {"line": 11, "column": 2}, "value": 3},
-          {"unit_name": "isValidE164PhoneNumber", "start": {"line": 13, "column": 17}, "end": {"line": 15, "column": 2}, "value": 3},
-          {"unit_name": "readPhoneNumber", "start": {"line": 17, "column": 23}, "end": {"line": 27, "column": 2}, "value": 11}
-        ]
-      },
-      "src/index.ts": {
-        "checksum": "39ffd915b4c7bcbe54763c2871bc467a",
-        "language": "TypeScript",
-        "loc": 91,
-        "profile": [43, 48, 0, 0],
-        "measurements": [
-          {"unit_name": "increaseVerbosity", "start": {"line": 30, "column": 10}, "end": {"line": 41, "column": 2}, "value": 12},
-          {"unit_name": "configureBasicCommands", "start": {"line": 68, "column": 10}, "end": {"line": 84, "column": 2}, "value": 15},
-          {"unit_name": "addGeneralSendOptions", "start": {"line": 86, "column": 10}, "end": {"line": 90, "column": 2}, "value": 5},
-          {"unit_name": "configureSendCommands", "start": {"line": 92, "column": 10}, "end": {"line": 123, "column": 2}, "value": 28},
-          {"unit_name": "configureGroupCommands", "start": {"line": 125, "column": 10}, "end": {"line": 147, "column": 2}, "value": 20},
-          {"unit_name": "configureCommunityCommands", "start": {"line": 149, "column": 10}, "end": {"line": 160, "column": 2}, "value": 11}
-        ]
-      },
       "src/commands.ts": {
         "checksum": "7f6c76be384c4179486e01d98a063208",
         "language": "TypeScript",
@@ -87,6 +62,20 @@
           {"unit_name": "getBinaryNodeChildren", "start": {"line": 183, "column": 33}, "end": {"line": 187, "column": 76}, "value": 4},
           {"unit_name": "listCommunities", "start": {"line": 187, "column": 23}, "end": {"line": 187, "column": 71}, "value": 1},
           {"unit_name": "communityInfo", "start": {"line": 203, "column": 23}, "end": {"line": 230, "column": 2}, "value": 28}
+        ]
+      },
+      "src/index.ts": {
+        "checksum": "39ffd915b4c7bcbe54763c2871bc467a",
+        "language": "TypeScript",
+        "loc": 91,
+        "profile": [43, 48, 0, 0],
+        "measurements": [
+          {"unit_name": "increaseVerbosity", "start": {"line": 30, "column": 10}, "end": {"line": 41, "column": 2}, "value": 12},
+          {"unit_name": "configureBasicCommands", "start": {"line": 68, "column": 10}, "end": {"line": 84, "column": 2}, "value": 15},
+          {"unit_name": "addGeneralSendOptions", "start": {"line": 86, "column": 10}, "end": {"line": 90, "column": 2}, "value": 5},
+          {"unit_name": "configureSendCommands", "start": {"line": 92, "column": 10}, "end": {"line": 123, "column": 2}, "value": 28},
+          {"unit_name": "configureGroupCommands", "start": {"line": 125, "column": 10}, "end": {"line": 147, "column": 2}, "value": 20},
+          {"unit_name": "configureCommunityCommands", "start": {"line": 149, "column": 10}, "end": {"line": 160, "column": 2}, "value": 11}
         ]
       },
       "src/whatsapp.ts": {
@@ -119,6 +108,17 @@
           {"unit_name": "sendImageHelper", "start": {"line": 272, "column": 23}, "end": {"line": 274, "column": 2}, "value": 3},
           {"unit_name": "sendFileHelper", "start": {"line": 279, "column": 23}, "end": {"line": 283, "column": 39}, "value": 5},
           {"unit_name": "handleNewlines", "start": {"line": 302, "column": 17}, "end": {"line": 306, "column": 2}, "value": 5}
+        ]
+      },
+      "src/utils.ts": {
+        "checksum": "b1981533e3dc75b66f9f7fe8837db9c5",
+        "language": "TypeScript",
+        "loc": 17,
+        "profile": [17, 0, 0, 0],
+        "measurements": [
+          {"unit_name": "question", "start": {"line": 9, "column": 16}, "end": {"line": 11, "column": 2}, "value": 3},
+          {"unit_name": "isValidE164PhoneNumber", "start": {"line": 13, "column": 17}, "end": {"line": 15, "column": 2}, "value": 3},
+          {"unit_name": "readPhoneNumber", "start": {"line": 17, "column": 23}, "end": {"line": 27, "column": 2}, "value": 11}
         ]
       },
       "src/entities/GeneralSendOptions.ts": {
