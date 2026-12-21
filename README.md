@@ -285,7 +285,7 @@ For message and file sending commands the following options are available:
 
 - **--live-check**: Verify the recipient exists on WhatsApp before sending
 - **--typing <ms>**: Simulate typing indicator for the given duration (ms) before sending
-- **-wait-ack <ms>**: Wait for delivery acknowledgement after sending, up to the given timeout (ms)
+- **--no-disappear**: Do not apply the group's disappearing messages timer (by default, Mudslide follows the group's timer)
 
 ## Sending a location
 
