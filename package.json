@@ -50,7 +50,7 @@
     "test": "vitest run",
     "start": "npm run build && node ./build/index.js",
     "dist": "npm run build && npm run dist:build && npm run dist:pkg:linux-x64 && npm run dist:pkg:linux-arm64 && npm run dist:pkg:windows && npm run dist:pkg:macos && npm run dist:bundle:macos",
-    "dist:build": "esbuild build/index.js --bundle --external:jimp --external:sharp --external:link-preview-js --alias:baileys-core=./node_modules/baileys-core/dist/index.cjs --platform=node --outfile=dist/index.js && mkdir -p dist/wasm && cp node_modules/baileys-core/dist/wasm/*.wasm dist/wasm/",
+    "dist:build": "esbuild build/index.js --bundle --supported:dynamic-import=false --external:jimp --external:sharp --external:link-preview-js --external:better-sqlite3 --alias:baileys-core=./node_modules/baileys-core/dist/index.cjs --platform=node --outfile=dist/index.js && mkdir -p dist/wasm && cp node_modules/baileys-core/dist/wasm/*.wasm dist/wasm/",
     "dist:pkg:linux-x64": "pkg -c package.json -t node24-linuxstatic-x64 --public -o binaries/mudslide-linuxstatic-x64 dist/index.js",
     "dist:pkg:linux-arm64": "pkg -c package.json -t node24-linuxstatic-arm64 --public -o binaries/mudslide-linuxstatic-arm64 dist/index.js",
     "dist:pkg:windows": "pkg -c package.json -t node24-win-x64 --public -o binaries/mudslide dist/index.js",
@@ -60,7 +60,7 @@
   },
   "license": "ISC",
   "dependencies": {
-    "baileys": "7.2.1",
+    "baileys": "7.2.4",
     "commander": "^15.1.0",
     "global-agent": "^4.1.10",
     "mime": "^4.1.2",

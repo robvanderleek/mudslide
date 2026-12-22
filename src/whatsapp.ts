@@ -81,7 +81,9 @@ export async function terminate(socket: any, waitSeconds = 1) {
 }
 
 export function checkLoggedIn() {
-    if (!fs.existsSync(path.join(initAuthStateCacheFolder(), 'creds.json'))) {
+    const credsPath = path.join(initAuthStateCacheFolder(), 'creds.json');
+    // Baileys falls back to creds.json.bak when a write was interrupted
+    if (!fs.existsSync(credsPath) && !fs.existsSync(`${credsPath}.bak`)) {
         signale.error('Not logged in');
         process.exit(1);
     }
@@ -178,6 +180,7 @@ export async function loginWithQrCode() {
 }
 
 export async function logout() {
+    process.on('exit', clearCacheFolder);
     checkLoggedIn();
     const socket = await initWASocket();
     let exiting = false;
@@ -187,18 +190,15 @@ export async function logout() {
             return;
         } else if ((update.connection === undefined && update.qr) || connection === 'close') {
             exiting = true;
-            clearCacheFolder();
             signale.success(`Logged out`);
             await terminate(socket);
         } else if (connection === 'open') {
             exiting = true;
             await socket.logout();
-            clearCacheFolder();
             signale.success(`Logged out`);
             await terminate(socket);
         }
     });
-    process.on('exit', clearCacheFolder);
 }
 
 export function onConnectionOpen(socket: any, onOpen: () => Promise<void>) {
