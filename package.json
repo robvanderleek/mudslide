@@ -54,9 +54,10 @@
     "dist:pkg:linux-x64": "pkg -c package.json -t node24-linuxstatic-x64 --public -o binaries/mudslide-linuxstatic-x64 dist/index.js",
     "dist:pkg:linux-arm64": "pkg -c package.json -t node24-linuxstatic-arm64 --public -o binaries/mudslide-linuxstatic-arm64 dist/index.js",
     "dist:pkg:windows": "pkg -c package.json -t node24-win-x64 --public -o binaries/mudslide dist/index.js",
-    "dist:pkg:macos": "pkg -c package.json -t node24-macos-x64 --public -o binaries/mudslide dist/index.js",
+    "dist:pkg:macos-x64": "pkg -c package.json -t node24-macos-x64 --public -o binaries/mudslide-macos-x64 dist/index.js",
     "dist:pkg:macos-arm64": "pkg -c package.json -t node24-macos-arm64 --public -o binaries/mudslide-macos-arm64 dist/index.js",
-    "dist:bundle:macos": "cd binaries && tar czf mudslide-macos.tgz mudslide"
+    "dist:bundle:macos-x64": "cd binaries && tar czf mudslide-macos-x64.tgz mudslide-macos-x64",
+    "dist:bundle:macos-arm64": "cd binaries && tar czf mudslide-macos-arm64.tgz mudslide-macos-arm64"
   },
   "license": "ISC",
   "dependencies": {

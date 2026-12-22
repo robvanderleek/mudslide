@@ -50,13 +50,17 @@ jobs:
         if: steps.semantic.outputs.new_release_published == 'true'
         run: npm run dist:pkg:windows
 
-      - name: Create macOS binary
+      - name: Create macOS binaries
         if: steps.semantic.outputs.new_release_published == 'true'
-        run: npm run dist:pkg:macos
+        run: | 
+          npm run dist:pkg:macos-x64
+          npm run dist:pkg:macos-arm64
 
-      - name: Bundle macOS binary
+      - name: Bundle macOS binaries
         if: steps.semantic.outputs.new_release_published == 'true'
-        run: npm run dist:bundle:macos
+        run: |
+          npm run dist:bundle:macos-x64
+          npm run dist:bundle:macos-arm64
 
       - name: Add assets to release
         if: steps.semantic.outputs.new_release_published == 'true'
@@ -67,7 +71,8 @@ jobs:
             binaries/mudslide-linuxstatic-x64
             binaries/mudslide-linuxstatic-arm64
             binaries/mudslide.exe
-            binaries/mudslide-macos.tgz
+            binaries/mudslide-macos-x64.tgz
+            binaries/mudslide-macos-arm64.tgz
   
   dockerhub_release:
     needs: release
