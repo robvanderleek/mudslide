@@ -1,7 +1,7 @@
 {
   "version": "0.21.0",
-  "uuid": "1ceed0aa-5609-4c1f-a086-ff4caeb417c5",
-  "timestamp": "2026-12-22T09:44:37+00:00",
+  "uuid": "aaa159ba-35a7-4e85-8737-6b5f7d944411",
+  "timestamp": "2026-12-26T08:14:14+00:00",
   "root": "/github/workspace",
   "repository": {
     "owner": "robvanderleek",
@@ -12,8 +12,8 @@
     "totals": {
       "TypeScript": {
         "files": 5,
-        "lines_of_code": 462,
-        "functions": 46,
+        "lines_of_code": 466,
+        "functions": 48,
         "hard_to_maintain": 0,
         "unmaintainable": 0
       }
@@ -23,7 +23,7 @@
         "entries": [
           "src/"
         ],
-        "profile": [267, 195, 0, 0]
+        "profile": [286, 180, 0, 0]
       },
       "src/": {
         "entries": [
@@ -33,7 +33,7 @@
           "commands.ts",
           "entities/"
         ],
-        "profile": [267, 195, 0, 0]
+        "profile": [286, 180, 0, 0]
       },
       "src/entities/": {
         "entries": [
@@ -55,74 +55,76 @@
         ]
       },
       "src/index.ts": {
-        "checksum": "39ffd915b4c7bcbe54763c2871bc467a",
+        "checksum": "9e69521c0fdcb925665359099700e9bc",
         "language": "TypeScript",
-        "loc": 91,
-        "profile": [43, 48, 0, 0],
+        "loc": 94,
+        "profile": [44, 50, 0, 0],
         "measurements": [
           {"unit_name": "increaseVerbosity", "start": {"line": 30, "column": 10}, "end": {"line": 41, "column": 2}, "value": 12},
           {"unit_name": "configureBasicCommands", "start": {"line": 68, "column": 10}, "end": {"line": 84, "column": 2}, "value": 15},
-          {"unit_name": "addGeneralSendOptions", "start": {"line": 86, "column": 10}, "end": {"line": 90, "column": 2}, "value": 5},
-          {"unit_name": "configureSendCommands", "start": {"line": 92, "column": 10}, "end": {"line": 123, "column": 2}, "value": 28},
-          {"unit_name": "configureGroupCommands", "start": {"line": 125, "column": 10}, "end": {"line": 147, "column": 2}, "value": 20},
-          {"unit_name": "configureCommunityCommands", "start": {"line": 149, "column": 10}, "end": {"line": 160, "column": 2}, "value": 11}
+          {"unit_name": "addGeneralSendOptions", "start": {"line": 86, "column": 10}, "end": {"line": 91, "column": 2}, "value": 6},
+          {"unit_name": "configureSendCommands", "start": {"line": 93, "column": 10}, "end": {"line": 126, "column": 2}, "value": 30},
+          {"unit_name": "configureGroupCommands", "start": {"line": 128, "column": 10}, "end": {"line": 150, "column": 2}, "value": 20},
+          {"unit_name": "configureCommunityCommands", "start": {"line": 152, "column": 10}, "end": {"line": 163, "column": 2}, "value": 11}
         ]
       },
       "src/whatsapp.ts": {
-        "checksum": "a522ffc4c4c786763c0e000b16162fd1",
+        "checksum": "6940e8569c3b88546c990c9cb549164c",
         "language": "TypeScript",
-        "loc": 228,
-        "profile": [143, 85, 0, 0],
+        "loc": 244,
+        "profile": [159, 85, 0, 0],
         "measurements": [
-          {"unit_name": "getAuthStateCacheFolderLocation", "start": {"line": 21, "column": 17}, "end": {"line": 32, "column": 2}, "value": 12},
-          {"unit_name": "clearCacheFolder", "start": {"line": 34, "column": 10}, "end": {"line": 37, "column": 2}, "value": 4},
-          {"unit_name": "initAuthStateCacheFolder", "start": {"line": 39, "column": 10}, "end": {"line": 46, "column": 2}, "value": 8},
-          {"unit_name": "initWASocket", "start": {"line": 48, "column": 23}, "end": {"line": 68, "column": 2}, "value": 21},
-          {"unit_name": "terminate", "start": {"line": 70, "column": 23}, "end": {"line": 81, "column": 2}, "value": 12},
-          {"unit_name": "checkLoggedIn", "start": {"line": 83, "column": 17}, "end": {"line": 90, "column": 2}, "value": 7},
-          {"unit_name": "checkValidFile", "start": {"line": 92, "column": 17}, "end": {"line": 97, "column": 2}, "value": 6},
-          {"unit_name": "isLoggedOutDisconnect", "start": {"line": 99, "column": 17}, "end": {"line": 101, "column": 2}, "value": 3},
-          {"unit_name": "parseGeoLocation", "start": {"line": 103, "column": 17}, "end": {"line": 111, "column": 2}, "value": 9},
-          {"unit_name": "waitForKey", "start": {"line": 113, "column": 23}, "end": {"line": 122, "column": 2}, "value": 10},
-          {"unit_name": "loginSecondPass", "start": {"line": 124, "column": 16}, "end": {"line": 135, "column": 2}, "value": 12},
-          {"unit_name": "loginWithPairingCode", "start": {"line": 137, "column": 23}, "end": {"line": 160, "column": 2}, "value": 24},
-          {"unit_name": "loginWithQrCode", "start": {"line": 162, "column": 23}, "end": {"line": 180, "column": 2}, "value": 19},
-          {"unit_name": "logout", "start": {"line": 182, "column": 23}, "end": {"line": 202, "column": 2}, "value": 21},
-          {"unit_name": "onConnectionOpen", "start": {"line": 204, "column": 17}, "end": {"line": 217, "column": 2}, "value": 3},
-          {"unit_name": "onConnectionUpdate", "start": {"line": 205, "column": 5}, "end": {"line": 215, "column": 6}, "value": 11},
-          {"unit_name": "getWhatsAppId", "start": {"line": 219, "column": 23}, "end": {"line": 233, "column": 2}, "value": 15},
-          {"unit_name": "checkNumberExistsOnWhatsApp", "start": {"line": 235, "column": 23}, "end": {"line": 241, "column": 2}, "value": 7},
-          {"unit_name": "isOwnParticipant", "start": {"line": 243, "column": 17}, "end": {"line": 246, "column": 2}, "value": 4},
-          {"unit_name": "simulateTyping", "start": {"line": 248, "column": 23}, "end": {"line": 252, "column": 2}, "value": 5},
-          {"unit_name": "sendSocketMessage", "start": {"line": 254, "column": 23}, "end": {"line": 255, "column": 73}, "value": 2},
-          {"unit_name": "sendImageHelper", "start": {"line": 272, "column": 23}, "end": {"line": 274, "column": 2}, "value": 3},
-          {"unit_name": "sendFileHelper", "start": {"line": 279, "column": 23}, "end": {"line": 283, "column": 39}, "value": 5},
-          {"unit_name": "handleNewlines", "start": {"line": 302, "column": 17}, "end": {"line": 306, "column": 2}, "value": 5}
+          {"unit_name": "getAuthStateCacheFolderLocation", "start": {"line": 28, "column": 17}, "end": {"line": 39, "column": 2}, "value": 12},
+          {"unit_name": "clearCacheFolder", "start": {"line": 41, "column": 10}, "end": {"line": 44, "column": 2}, "value": 4},
+          {"unit_name": "initAuthStateCacheFolder", "start": {"line": 46, "column": 10}, "end": {"line": 53, "column": 2}, "value": 8},
+          {"unit_name": "initWASocket", "start": {"line": 55, "column": 23}, "end": {"line": 75, "column": 2}, "value": 21},
+          {"unit_name": "terminate", "start": {"line": 77, "column": 23}, "end": {"line": 88, "column": 2}, "value": 12},
+          {"unit_name": "checkLoggedIn", "start": {"line": 90, "column": 17}, "end": {"line": 97, "column": 2}, "value": 7},
+          {"unit_name": "checkValidFile", "start": {"line": 99, "column": 17}, "end": {"line": 104, "column": 2}, "value": 6},
+          {"unit_name": "isLoggedOutDisconnect", "start": {"line": 106, "column": 17}, "end": {"line": 108, "column": 2}, "value": 3},
+          {"unit_name": "parseGeoLocation", "start": {"line": 110, "column": 17}, "end": {"line": 118, "column": 2}, "value": 9},
+          {"unit_name": "waitForKey", "start": {"line": 120, "column": 23}, "end": {"line": 129, "column": 2}, "value": 10},
+          {"unit_name": "loginSecondPass", "start": {"line": 131, "column": 16}, "end": {"line": 142, "column": 2}, "value": 12},
+          {"unit_name": "loginWithPairingCode", "start": {"line": 144, "column": 23}, "end": {"line": 167, "column": 2}, "value": 24},
+          {"unit_name": "loginWithQrCode", "start": {"line": 169, "column": 23}, "end": {"line": 187, "column": 2}, "value": 19},
+          {"unit_name": "logout", "start": {"line": 189, "column": 23}, "end": {"line": 209, "column": 2}, "value": 21},
+          {"unit_name": "onConnectionOpen", "start": {"line": 211, "column": 17}, "end": {"line": 225, "column": 2}, "value": 3},
+          {"unit_name": "onConnectionUpdate", "start": {"line": 212, "column": 5}, "end": {"line": 223, "column": 6}, "value": 12},
+          {"unit_name": "getWhatsAppId", "start": {"line": 227, "column": 23}, "end": {"line": 241, "column": 2}, "value": 15},
+          {"unit_name": "checkNumberExistsOnWhatsApp", "start": {"line": 243, "column": 23}, "end": {"line": 249, "column": 2}, "value": 7},
+          {"unit_name": "isOwnParticipant", "start": {"line": 251, "column": 17}, "end": {"line": 254, "column": 2}, "value": 4},
+          {"unit_name": "simulateTyping", "start": {"line": 256, "column": 23}, "end": {"line": 260, "column": 2}, "value": 5},
+          {"unit_name": "sendSocketMessage", "start": {"line": 262, "column": 23}, "end": {"line": 263, "column": 73}, "value": 2},
+          {"unit_name": "getEphemeralExpiration", "start": {"line": 280, "column": 23}, "end": {"line": 292, "column": 2}, "value": 13},
+          {"unit_name": "buildExpirationOption", "start": {"line": 294, "column": 23}, "end": {"line": 295, "column": 77}, "value": 2},
+          {"unit_name": "sendImageHelper", "start": {"line": 304, "column": 23}, "end": {"line": 306, "column": 2}, "value": 3},
+          {"unit_name": "sendFileHelper", "start": {"line": 311, "column": 23}, "end": {"line": 315, "column": 39}, "value": 5},
+          {"unit_name": "handleNewlines", "start": {"line": 334, "column": 17}, "end": {"line": 338, "column": 2}, "value": 5}
         ]
       },
       "src/commands.ts": {
-        "checksum": "7f6c76be384c4179486e01d98a063208",
+        "checksum": "a5c1f5783f59ca60641f9c081725a9f7",
         "language": "TypeScript",
-        "loc": 126,
-        "profile": [64, 62, 0, 0],
+        "loc": 111,
+        "profile": [66, 45, 0, 0],
         "measurements": [
-          {"unit_name": "sendMessage", "start": {"line": 20, "column": 23}, "end": {"line": 23, "column": 2}, "value": 4},
-          {"unit_name": "sendImage", "start": {"line": 47, "column": 23}, "end": {"line": 47, "column": 106}, "value": 1},
-          {"unit_name": "sendFile", "start": {"line": 58, "column": 23}, "end": {"line": 61, "column": 2}, "value": 4},
-          {"unit_name": "sendLocation", "start": {"line": 72, "column": 23}, "end": {"line": 88, "column": 2}, "value": 17},
-          {"unit_name": "sendPoll", "start": {"line": 90, "column": 23}, "end": {"line": 93, "column": 2}, "value": 4},
-          {"unit_name": "me", "start": {"line": 119, "column": 23}, "end": {"line": 128, "column": 2}, "value": 10},
-          {"unit_name": "listGroups", "start": {"line": 130, "column": 23}, "end": {"line": 140, "column": 2}, "value": 11},
-          {"unit_name": "mutateGroup", "start": {"line": 142, "column": 23}, "end": {"line": 158, "column": 2}, "value": 17},
-          {"unit_name": "listGroupParticipants", "start": {"line": 160, "column": 23}, "end": {"line": 170, "column": 2}, "value": 11},
-          {"unit_name": "fetchParticipatingCommunities", "start": {"line": 172, "column": 16}, "end": {"line": 185, "column": 2}, "value": 14},
-          {"unit_name": "getBinaryNodeChildren", "start": {"line": 183, "column": 33}, "end": {"line": 187, "column": 76}, "value": 4},
-          {"unit_name": "listCommunities", "start": {"line": 187, "column": 23}, "end": {"line": 187, "column": 71}, "value": 1},
-          {"unit_name": "communityInfo", "start": {"line": 203, "column": 23}, "end": {"line": 230, "column": 2}, "value": 28}
+          {"unit_name": "sendMessage", "start": {"line": 21, "column": 23}, "end": {"line": 24, "column": 2}, "value": 4},
+          {"unit_name": "sendImage", "start": {"line": 48, "column": 23}, "end": {"line": 48, "column": 106}, "value": 1},
+          {"unit_name": "sendFile", "start": {"line": 59, "column": 23}, "end": {"line": 62, "column": 2}, "value": 4},
+          {"unit_name": "sendLocation", "start": {"line": 73, "column": 23}, "end": {"line": 74, "column": 68}, "value": 2},
+          {"unit_name": "sendPoll", "start": {"line": 92, "column": 23}, "end": {"line": 95, "column": 2}, "value": 4},
+          {"unit_name": "me", "start": {"line": 121, "column": 23}, "end": {"line": 130, "column": 2}, "value": 10},
+          {"unit_name": "listGroups", "start": {"line": 132, "column": 23}, "end": {"line": 142, "column": 2}, "value": 11},
+          {"unit_name": "mutateGroup", "start": {"line": 144, "column": 23}, "end": {"line": 160, "column": 2}, "value": 17},
+          {"unit_name": "listGroupParticipants", "start": {"line": 162, "column": 23}, "end": {"line": 172, "column": 2}, "value": 11},
+          {"unit_name": "fetchParticipatingCommunities", "start": {"line": 174, "column": 16}, "end": {"line": 187, "column": 2}, "value": 14},
+          {"unit_name": "getBinaryNodeChildren", "start": {"line": 185, "column": 33}, "end": {"line": 189, "column": 76}, "value": 4},
+          {"unit_name": "listCommunities", "start": {"line": 189, "column": 23}, "end": {"line": 189, "column": 71}, "value": 1},
+          {"unit_name": "communityInfo", "start": {"line": 205, "column": 23}, "end": {"line": 232, "column": 2}, "value": 28}
         ]
       },
       "src/entities/GeneralSendOptions.ts": {
-        "checksum": "744f6f05f58a92f1361544ad786eae4d",
+        "checksum": "dd2f67cae8750acc41f3aa53b3fd4826",
         "language": "TypeScript",
         "loc": 0,
         "profile": [0, 0, 0, 0],
