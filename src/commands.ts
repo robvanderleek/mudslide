@@ -13,6 +13,7 @@ import {
     sendFileHelper,
     sendImageHelper,
     sendSocketMessage,
+    buildExpirationOption,
     terminate
 } from "./whatsapp";
 import {GeneralSendOptions} from "./entities/GeneralSendOptions";
@@ -69,7 +70,8 @@ export async function sendFile(recipient: string, path: string, options: {
     });
 }
 
-export async function sendLocation(recipient: string, latitude: string, longitude: string) {
+export async function sendLocation(recipient: string, latitude: string, longitude: string,
+                                   options: GeneralSendOptions = {}) {
     checkLoggedIn();
     const geolocation = parseGeoLocation(latitude, longitude);
     const socket = await initWASocket();
@@ -81,7 +83,7 @@ export async function sendLocation(recipient: string, latitude: string, longitud
                 degreesLatitude: geolocation[0],
                 degreesLongitude: geolocation[1]
             }
-        });
+        }, await buildExpirationOption(socket, whatsappId, options));
         signale.success('Done');
         await terminate(socket, 3);
     });
@@ -90,7 +92,7 @@ export async function sendLocation(recipient: string, latitude: string, longitud
 export async function sendPoll(recipient: string, name: string, options: {
     item: Array<string>,
     selectable: number
-}) {
+} & GeneralSendOptions) {
     if (options.item.length <= 1) {
         signale.error('Not enough poll options provided');
         process.exit(1);
@@ -110,7 +112,7 @@ export async function sendPoll(recipient: string, name: string, options: {
                 selectableCount: options.selectable,
                 values: options.item,
             }
-        });
+        }, await buildExpirationOption(socket, whatsappId, options));
         signale.success('Done');
         await terminate(socket, 3);
     });

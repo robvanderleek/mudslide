@@ -1,6 +1,7 @@
 import {expect, test} from 'vitest';
 import {
     checkNumberExistsOnWhatsApp,
+    getEphemeralExpiration,
     getWhatsAppId,
     handleNewlines,
     isLoggedOutDisconnect,
@@ -87,4 +88,23 @@ test('is own participant, no match', () => {
     const participant = {attrs: {jid: '111@lid', phone_number: '3169999999999@s.whatsapp.net'}};
 
     expect(isOwnParticipant(socket, participant)).toBe(false);
+})
+
+test('ephemeral expiration, non-group recipients are skipped', async () => {
+    let called = false;
+    const socket = {groupMetadata: async () => { called = true; return {ephemeralDuration: 86400}; }};
+
+    expect(await getEphemeralExpiration(socket, '3161234567890@s.whatsapp.net')).toBeUndefined();
+    expect(called).toBe(false);
+})
+
+test('ephemeral expiration, group with disappearing messages', async () => {
+    const socket = {groupMetadata: async () => ({ephemeralDuration: 86400})};
+
+    expect(await getEphemeralExpiration(socket, '123456789-987654321@g.us')).toBe(86400);
+})
+
+test('ephemeral expiration, group without disappearing messages', async () => {
+    expect(await getEphemeralExpiration({groupMetadata: async () => ({ephemeralDuration: 0})}, '1-2@g.us')).toBeUndefined();
+    expect(await getEphemeralExpiration({groupMetadata: async () => ({})}, '1-2@g.us')).toBeUndefined();
 })

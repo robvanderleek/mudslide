@@ -86,7 +86,8 @@ function configureBasicCommands() {
 function addGeneralSendOptions(command: Command) {
     return command
         .option('--live-check', 'Verify the recipient exists on WhatsApp before sending')
-        .option('--typing <ms>', 'Simulate typing indicator for the given duration (ms) before sending', parseInt);
+        .option('--typing <ms>', 'Simulate typing indicator for the given duration (ms) before sending', parseInt)
+        .option('--no-disappear', 'Do not apply the group\'s disappearing messages timer');
 }
 
 function configureSendCommands() {
@@ -111,11 +112,13 @@ function configureSendCommands() {
     program
         .command('send-location <recipient> <latitude> <longitude>')
         .allowUnknownOption()
+        .option('--no-disappear', 'Do not apply the group\'s disappearing messages timer')
         .description('Send location')
-        .action((recipient, latitude, longitude) => sendLocation(recipient, latitude, longitude));
+        .action((recipient, latitude, longitude, options) => sendLocation(recipient, latitude, longitude, options));
 
     program
         .command('send-poll <recipient> <name>')
+        .option('--no-disappear', 'Do not apply the group\'s disappearing messages timer')
         .option('--item <text>', 'Poll item (repeatable option)', (val, prev: Array<string>) => prev.concat([val]), [])
         .option('--selectable <count>', 'Number of selectable items', '1')
         .description('Send poll')

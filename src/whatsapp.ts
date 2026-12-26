@@ -1,4 +1,11 @@
-import makeWASocket, {areJidsSameUser, delay, DisconnectReason, fetchLatestWaWebVersion, useMultiFileAuthState, WASocket} from "baileys";
+import makeWASocket, {
+    areJidsSameUser,
+    delay,
+    DisconnectReason,
+    fetchLatestWaWebVersion,
+    useMultiFileAuthState,
+    WASocket
+} from "baileys";
 import pino from "pino";
 import path from "path";
 import * as fs from "fs";
@@ -208,7 +215,8 @@ export function onConnectionOpen(socket: any, onOpen: () => Promise<void>) {
             socket.ev.off('connection.update', onConnectionUpdate);
             await onOpen();
         } else if (connection === 'close') {
-            signale.error(isLoggedOutDisconnect(lastDisconnect) ? 'Device unlinked from WhatsApp' : 'Connection closed unexpectedly');
+            signale.error(isLoggedOutDisconnect(lastDisconnect) ? 'Device unlinked from WhatsApp' :
+                'Connection closed unexpectedly');
             socket.end(undefined);
             process.exit(1);
         }
@@ -264,9 +272,33 @@ export async function sendSocketMessage(socket: any, whatsappId: string, payload
     if (options.typing) {
         await simulateTyping(socket, whatsappId, options.typing);
     }
-    await socket.sendMessage(whatsappId, payload);
+    await socket.sendMessage(whatsappId, payload, await buildExpirationOption(socket, whatsappId, options));
     signale.success('Done');
     await terminate(socket, 3);
+}
+
+export async function getEphemeralExpiration(socket: any, whatsappId: string): Promise<number | undefined> {
+    if (!whatsappId.endsWith('@g.us')) {
+        return undefined;
+    }
+    try {
+        const metadata = await socket.groupMetadata(whatsappId);
+        const duration = metadata?.ephemeralDuration;
+        return duration && duration > 0 ? duration : undefined;
+    } catch (e: any) {
+        signale.warn(`Could not read disappearing messages setting: ${e?.message || e}`);
+        return undefined;
+    }
+}
+
+export async function buildExpirationOption(socket: any, whatsappId: string,
+                                            options: GeneralSendOptions = {}):
+    Promise<{ ephemeralExpiration: number } | undefined> {
+    if (options.disappear === false) {
+        return undefined;
+    }
+    const expiration = await getEphemeralExpiration(socket, whatsappId);
+    return expiration ? {ephemeralExpiration: expiration} : undefined;
 }
 
 export async function sendImageHelper(socket: any, whatsappId: string, filePath: string, options: {
