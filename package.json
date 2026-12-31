@@ -61,7 +61,7 @@
   },
   "license": "ISC",
   "dependencies": {
-    "baileys": "7.2.4",
+    "baileys": "7.3.1",
     "commander": "^15.1.0",
     "global-agent": "^4.1.10",
     "mime": "^4.1.2",
